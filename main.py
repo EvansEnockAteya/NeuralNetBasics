@@ -18,9 +18,7 @@ then solve XOR (something the original single-neuron version could not do).
 import numpy as np
 
 
-# --------------------------------------------------------------------------
 # 1. A single fully-connected layer
-# --------------------------------------------------------------------------
 class Layer:
     def __init__(self, n_inputs, n_neurons, activation="sigmoid", rng=None):
         rng = rng or np.random.default_rng()
@@ -72,9 +70,7 @@ class Layer:
         return dL_dx
 
 
-# --------------------------------------------------------------------------
 # 2. The network itself
-# --------------------------------------------------------------------------
 class NeuralNetwork:
     def __init__(self, layer_sizes, activations=None, seed=None):
         """
@@ -128,9 +124,7 @@ class NeuralNetwork:
         return self.forward(X)
 
 
-# --------------------------------------------------------------------------
 # 3. Demo: reproduce the original example, then go further
-# --------------------------------------------------------------------------
 if __name__ == "__main__":
     # --- Same shape as the original: 2 inputs -> 1 hidden neuron -> 1 output ---
     X = np.array([[0.05, 0.10]])
